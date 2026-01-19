@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>Employee</title>
+
+	<style>
+		body {
+			background: linear-gradient(120deg, #cce7ff, #e6f2ff);
+			font-family: Arial, Helvetica, sans-serif;
+		}
+
+		h1 {
+			color: #003366;
+			margin-bottom: 20px;
+			text-shadow: 1px 1px 2px #aaa;
+		}
+
+		table {
+			background-color: white;
+			border-collapse: collapse;
+			width: 80%;
+			box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+		}
+
+		th {
+			background-color: #003366;
+			color: white;
+			padding: 12px;
+			text-transform: uppercase;
+			letter-spacing: 1px;
+		}
+
+		td {
+			text-align: center;
+			padding: 10px;
+		}
+
+		tr:nth-child(even) {
+			background-color: #f2f8ff;
+		}
+
+		tr:hover {
+			background-color: #d9ecff;
+			transition: 0.3s;
+		}
+
+		a {
+			text-decoration: none;
+			padding: 6px 12px;
+			border-radius: 5px;
+			font-size: 14px;
+		}
+
+		a[href*="update"] {
+			background-color: #4CAF50;
+			color: white;
+			margin-right: 5px;
+		}
+
+		a[href*="delete"] {
+			background-color: #f44336;
+			color: white;
+		}
+
+		a[href*="insert"] {
+			background-color: #003366;
+			color: white;
+			padding: 10px 20px;
+			border-radius: 25px;
+		}
+
+		a:hover {
+			opacity: 0.85;
+		}
+
+		h2 {
+			margin-top: 25px;
+		}
+	</style>
+</head>
+
+<body bgcolor="lightblue">
+<center>
+	<h1>Employee Details</h1>
+
+<table border="5" cellpadding="10" cellspacing="5">
+	<tr>
+		<th>Name</th>
+		<th>Age</th>
+		<th>Place</th>
+		<th>Email</th>
+		<th>Actions</th>
+	</tr>
+
+	{% for i in employees %}
+	<tr>
+		<td>{{ i.name }}</td>
+		<td>{{ i.age }}</td>
+		<td>{{ i.place }}</td>
+		<td>{{ i.email }}</td>
+		<td>
+			<a href="/update/{{ i.id }}/">Update</a>
+			<a href="/delete/{{ i.id }}/">Delete</a>
+		</td>
+	</tr>
+	{% empty %}
+	<tr>
+		<td colspan="5">No employees found</td>
+	</tr>
+	{% endfor %}
+</table>
+
+<h2><a href="/insert/">Insert new record / employee</a></h2>
+</center>
+</body>
+</html>
